@@ -35,11 +35,12 @@ Both builds strip out desktop, multimedia, and heavy `systemd` overhead in favor
 ### 1. `ser2net` (Serial-to-Network Proxy)
 * **Purpose:** Exposes physical UART / USB-to-Serial interfaces on the Raspberry Pi (`/dev/ttyS0`, `/dev/ttyAMA0`, or `/dev/ttyUSB0`) directly over raw TCP sockets.
 * **How it works:**
-  * Uses `ser2net` 4.x YAML configuration (`/etc/ser2net.yaml`).
+  * Uses `ser2net` 4.x YAML configuration (`/etc/ser2net/ser2net.yaml`).
   * Listens on TCP port **2000** (or the port defined in `ser2net.yaml`) and binds to the target serial device at `115200 8N1` with `nobreak` and `local` options enabled.
   * Any client connecting via `telnet <pi-ip> 2000` or `nc <pi-ip> 2000` gets direct, bidirectional serial console access to the connected server/BMC.
   * **Where it is configured:**
     * **Raspberry Pi 4 (`build/`):** `meta-raspberrypi/recipes-core/initscripts/` (`ser2net.init` + `ser2net.yaml`)
+    * **Raspberry Pi 3 (`build/`):** `meta-raspberrypi/recipes-core/initscripts/` (`ser2net.init` + `ser2net.yaml`)
     * **Raspberry Pi 3 (`build-tiny/`):** `meta-rpi-gateway/recipes-core/gateway-init/` (`ser2net` + `ser2net.yaml`)
 
 ### 2. `ttyd` (Web-Based Terminal over HTTP/WebSocket)
