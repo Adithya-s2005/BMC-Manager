@@ -59,9 +59,9 @@ Both builds strip out desktop, multimedia, and heavy `systemd` overhead in favor
 
 | Target Hardware | `MACHINE` | Build Directory | Custom Layer / Overlay | Init System | Kernel Modules | Compressed Size (`.wic.bz2`) | Uncompressed Size (`.wic`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Raspberry Pi 3** | `raspberrypi3-64` | `build-tiny/` | `meta-rpi-gateway` | BusyBox `init` | Selective driver packages | ~22 MB | `177.60` MB |
 | **Raspberry Pi 4** | `raspberrypi4-64` | `build/` | `meta-raspberrypi` (`initscripts`) | BusyBox `init` | Selective driver packages | ~24 MB | `198.40` MB |
 | **Raspberry Pi 3** | `raspberrypi3-64` | `build/` | `meta-raspberrypi` (`initscripts`) | BusyBox `init` | Selective driver packages | ~24 MB | `240.0` MB |
+| **Raspberry Pi 3** | `raspberrypi3-64` | `build-tiny/` | `meta-rpi-gateway` | BusyBox `init` | Selective driver packages | ~22 MB | `177.60` MB |
 ### Checking Image Sizes After a Build
 
 ## Supported Yocto / Poky Versions & Layer Compatibility
@@ -174,7 +174,7 @@ Uses `configs/build-tiny/` and the standalone `meta-rpi-gateway` layer (BusyBox 
    # Example for Raspberry Pi 3 (replace /dev/sdX with your actual SD card device)
    bzcat core-image-minimal-raspberrypi3-64.rootfs.wic.bz2 | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
    ```
-2. **Boot the Raspberry Pi** with Ethernet connected so `udhcpc` obtains an IP address (`<PI_IP>`).
+2. **Boot the Raspberry Pi** with Ethernet connected `ip a` obtains an IP address (`<PI_IP>`).
 3. **Access the console services:**
-   * **Web Terminal (`ttyd`):** Open `http://<PI_IP>:7681` in a browser.
+   * **Web Terminal (`ttyd`):** Open `http://<PI_IP>:8080` in a browser.
    * **Serial-to-TCP Proxy (`ser2net`):** Connect via `telnet <PI_IP> 2000` or `nc <PI_IP> 2000`.
