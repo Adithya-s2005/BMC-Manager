@@ -1,0 +1,26 @@
+#!/bin/sh
+case "$1" in
+  start)
+    modprobe af_packet 2>/dev/null
+    modprobe smsc95xx 2>/dev/null
+    modprobe lan78xx 2>/dev/null
+
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+      [ -d /sys/class/net/eth0 ] && break
+      sleep 1
+    done
+
+    ip link set lo up
+    ip link set eth0 up
+    udhcpc -b -R -i eth0 -s /usr/share/udhcpc/default.script -p /var/run/udhcpc.eth0.pid
+    ;;
+  stop)
+    [ -f /var/run/udhcpc.eth0.pid ] && kill "$(cat /var/run/udhcpc.eth0.pid)" 2>/dev/null
+    rm -f /var/run/udhcpc.eth0.pid
+    ;;
+  restart)
+    $0 stop
+    $0 start
+    ;;
+esac
+exit 0

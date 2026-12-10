@@ -1,0 +1,21 @@
+#!/bin/sh
+DAEMON=/usr/bin/ttyd
+
+case "$1" in
+  start)
+    start-stop-daemon -S -b -m -p /var/run/ttyd-8080.pid -x "$DAEMON" -- -p 8080 -W sh -c "stty -echo raw; exec nc 127.0.0.1 2000"
+    start-stop-daemon -S -b -m -p /var/run/ttyd-8081.pid -x "$DAEMON" -- -p 8081 -W sh -c "stty -echo raw; exec nc 127.0.0.1 2001"
+    start-stop-daemon -S -b -m -p /var/run/ttyd-8082.pid -x "$DAEMON" -- -p 8082 -W sh -c "stty -echo raw; exec nc 127.0.0.1 2002"
+    ;;
+  stop)
+    for p in 8080 8081 8082; do
+      start-stop-daemon -K -q -p /var/run/ttyd-${p}.pid
+      rm -f /var/run/ttyd-${p}.pid
+    done
+    ;;
+  restart)
+    $0 stop
+    $0 start
+    ;;
+esac
+exit 0

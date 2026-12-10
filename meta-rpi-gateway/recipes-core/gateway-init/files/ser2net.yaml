@@ -1,0 +1,22 @@
+%YAML 1.1
+---
+connection: &con00
+  accepter: tcp,2000
+  enable: on
+  options:
+    kickolduser: true
+  connector: serialdev,/dev/ttyS0,115200n81,local
+
+connection: &con01
+  accepter: tcp,2001
+  enable: on
+  options:
+    kickolduser: true
+  connector: serialdev,/dev/ttyUSB0,115200n81,local
+
+connection: &con02
+  accepter: tcp,2002
+  enable: on
+  options:
+    kickolduser: true
+  connector: serialdev,/dev/ttyUSB1,115200n81,local
