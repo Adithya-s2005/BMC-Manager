@@ -47,7 +47,7 @@ Both builds strip out desktop, multimedia, and heavy `systemd` overhead in favor
 * **Purpose:** Provides an interactive browser-based terminal (`xterm.js` over WebSockets) without requiring SSH or Telnet clients on the operator's machine.
 * **How it works:**
   * Started automatically at boot as a background daemon (`ttyd-serial.init` in `build/` or `ttyd` in `build-tiny/`).
-  * Listens on HTTP port **7681** (`http://<pi-ip>:7681`) and spawns a shell (`/bin/sh`) or direct serial/telnet bridge (`telnet 127.0.0.1 2000`) when a browser connects.
+  * Listens on HTTP port **8080|8081|8082** (`http://<pi-ip>:8080`) and spawns a shell (`/bin/sh`) or direct serial/telnet bridge (`stty -echo raw; exec nc 127.0.0.1 2000`) when a browser connects.
   * Backed by `libwebsockets` and `json-c` for low memory usage and fast rendering.
 
 ### 3. Boot, Init & Networking (`meta-rpi-gateway`)
