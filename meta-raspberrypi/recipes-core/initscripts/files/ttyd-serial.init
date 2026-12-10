@@ -1,0 +1,35 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          ttyd-serial
+# Required-Start:    $network ser2net
+# Required-Stop:     $network
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Web serial console bridge
+### END INIT INFO
+
+case "$1" in
+  start)
+    echo "Starting ttyd web serial console..."
+    start-stop-daemon -S -b -m -p /var/run/ttyd-2000.pid -x /usr/bin/ttyd -- -p 8080 -W sh -c "stty -echo raw; exec nc 127.0.0.1 2000"
+    start-stop-daemon -S -b -m -p /var/run/ttyd-2001.pid -x /usr/bin/ttyd -- -p 8081 -W sh -c "stty -echo raw; exec nc 127.0.0.1 2001"
+    start-stop-daemon -S -b -m -p /var/run/ttyd-2002.pid -x /usr/bin/ttyd -- -p 8082 -W sh -c "stty -echo raw; exec nc 127.0.0.1 2002"
+    ;;
+  stop)
+    echo "Stopping ttyd web serial console..."
+    for port in 2000 2001 2002; do
+      start-stop-daemon -K -o -p /var/run/ttyd-${port}.pid
+      rm -f /var/run/ttyd-${port}.pid
+    done
+    ;;
+  restart)
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac
+exit 0

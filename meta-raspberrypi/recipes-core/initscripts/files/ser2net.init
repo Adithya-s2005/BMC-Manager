@@ -1,0 +1,31 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          ser2net
+# Required-Start:    $network
+# Required-Stop:     $network
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Serial port to network proxy
+### END INIT INFO
+
+case "$1" in
+  start)
+    echo "Starting ser2net..."
+    start-stop-daemon -S -b -m -p /var/run/ser2net.pid -x /usr/sbin/ser2net -- -n -c /etc/ser2net/ser2net.yaml
+    ;;
+  stop)
+    echo "Stopping ser2net..."
+    start-stop-daemon -K -o -p /var/run/ser2net.pid
+    rm -f /var/run/ser2net.pid
+    ;;
+  restart)
+    $0 stop
+    sleep 1
+    $0 start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+    ;;
+esac
+exit 0
