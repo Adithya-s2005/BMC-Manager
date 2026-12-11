@@ -7,28 +7,20 @@ BACKUP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 mkdir -p "$WORKSPACE/layers"
 
-clone_at() {
-    local url="$1" dir="$2" rev="$3"
-    if [ ! -d "$dir" ]; then
-        git clone "$url" "$dir"
-        git -C "$dir" checkout "$rev"
-    fi
-}
-
-# 1. Clone meta-raspberrypi & meta-openembedded at BASE_DIR and overlay custom initscripts
+# 1. Clone meta-raspberrypi & meta-openembedded on wrynose and overlay custom initscripts
 cd "$BASE_DIR"
-clone_at https://github.com/agherzan/meta-raspberrypi.git meta-raspberrypi 7b5b443
-clone_at https://git.openembedded.org/meta-openembedded meta-openembedded 84efcbde0b
+[ -d meta-raspberrypi ] || git clone -b wrynose https://github.com/agherzan/meta-raspberrypi.git
+[ -d meta-openembedded ] || git clone -b wrynose https://git.openembedded.org/meta-openembedded
 
 rm -rf "$BASE_DIR/meta-raspberrypi/recipes-core/initscripts"
 mkdir -p "$BASE_DIR/meta-raspberrypi/recipes-core"
 cp -r "$BACKUP_DIR/meta-raspberrypi/recipes-core/initscripts" "$BASE_DIR/meta-raspberrypi/recipes-core/"
 
-# 2. Clone core Yocto layers inside bitbake-builds/sysOS/layers
+# 2. Clone core Yocto layers on wrynose (bitbake 2.16) inside bitbake-builds/sysOS/layers
 cd "$WORKSPACE/layers"
-clone_at https://git.openembedded.org/bitbake bitbake a9571f6fb
-clone_at https://git.openembedded.org/openembedded-core openembedded-core 1e67321f4f
-clone_at https://git.yoctoproject.org/meta-yocto meta-yocto b7d7bec2
+[ -d bitbake ] || git clone -b 2.16 https://git.openembedded.org/bitbake
+[ -d openembedded-core ] || git clone -b wrynose https://git.openembedded.org/openembedded-core
+[ -d meta-yocto ] || git clone -b wrynose https://git.yoctoproject.org/meta-yocto
 
 # 3. Restore custom meta-rpi-gateway layer
 rm -rf "$WORKSPACE/layers/meta-rpi-gateway"
