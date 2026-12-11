@@ -18,7 +18,7 @@ cp -r "$BACKUP_DIR/meta-raspberrypi/recipes-core/initscripts" "$BASE_DIR/meta-ra
 
 # 2. Clone core Yocto layers on wrynose (bitbake 2.16) inside bitbake-builds/sysOS/layers
 cd "$WORKSPACE/layers"
-[ -d bitbake ] || git clone https://git.openembedded.org/bitbake
+[ -d bitbake ] || git clone -b 2.18 https://git.openembedded.org/bitbake
 [ -d openembedded-core ] || git clone -b wrynose https://git.openembedded.org/openembedded-core
 [ -d meta-yocto ] || git clone -b wrynose https://git.yoctoproject.org/meta-yocto
 
