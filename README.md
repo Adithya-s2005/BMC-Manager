@@ -108,7 +108,7 @@ This repository uses the modern Yocto `bitbake-setup` directory layout (`openemb
 
 ### Raspberry Pi 4 (`build/` — `raspberrypi4-64`)
 Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overlay.
-
+The build contains the internal uart `ttyS*` make sure to edit the `ser2net.yaml` according to the available uart.
 1. **Initialize the `build` environment:**
    ```bash
    cd ~/rpi-yocto/bitbake-builds/sysOS
@@ -128,7 +128,7 @@ Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overla
 ---
 ### Raspberry Pi 3 (`build/` — `raspberrypi3-64`)
 Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overlay.
-
+The build contains the internal uart `ttyS0` and external uart `ttyUSB*`(USB0). make sure to edit the `ser2net.yaml` according to the available uart.
 1. **Initialize the `build` environment:**
    ```bash
    cd ~/rpi-yocto/bitbake-builds/sysOS
@@ -149,6 +149,7 @@ Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overla
 
 ### Raspberry Pi 3 (`build-tiny/` — `raspberrypi3-64`)
 Uses `configs/build-tiny/` and the standalone `meta-rpi-gateway` layer (BusyBox `init`, selective kernel drivers, ~22 MB image).
+This has configured with only the `ttyS0` , `USB` kernel are not loaded. make sure to edit the `ser2net.yaml` according to the available uart.
 
 1. **Initialize the `build-tiny` environment:**
    ```bash
