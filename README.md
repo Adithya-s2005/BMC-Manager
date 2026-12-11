@@ -99,8 +99,8 @@ This repository uses the modern Yocto `bitbake-setup` directory layout (`openemb
    chmod +x restore.sh
    ./restore.sh
    ```
-   * By default, `restore.sh` creates the Yocto workspace at `$HOME/rpi4-yocto` (with the build root at `$HOME/rpi4-yocto/bitbake-builds/sysOS`), places `meta-raspberrypi` at `$HOME/rpi4-yocto/meta-raspberrypi` to match `bblayers.conf`, overlays your custom `initscripts` and `meta-rpi-gateway` layer, and copies both `build/` and `build-tiny/` configurations.
-   * To install into a custom directory instead, pass the target path: `./restore.sh /opt/rpi4-yocto`.
+   * By default, `restore.sh` creates the Yocto workspace at `$HOME/rpi-yocto` (with the build root at `$HOME/rpi-yocto/bitbake-builds/sysOS`), places `meta-raspberrypi` at `$HOME/rpi-yocto/meta-raspberrypi` to match `bblayers.conf`, overlays your custom `initscripts` and `meta-rpi-gateway` layer, and copies both `build/` and `build-tiny/` configurations.
+   * To install into a custom directory instead, pass the target path: `./restore.sh /opt/rpi-yocto`.
 
 ---
 
@@ -111,7 +111,7 @@ Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overla
 
 1. **Initialize the `build` environment:**
    ```bash
-   cd ~/rpi4-yocto/bitbake-builds/sysOS
+   cd ~/rpi-yocto/bitbake-builds/sysOS
    source layers/openembedded-core/oe-init-build-env build
    ```
 2. **Verify `MACHINE` in `conf/local.conf`:**
@@ -122,7 +122,7 @@ Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overla
    ```
 4. **Output SD card image:**
    ```text
-   ~/rpi4-yocto/bitbake-builds/sysOS/build/tmp/deploy/images/raspberrypi4-64/core-image-minimal-raspberrypi4-64.rootfs.wic.bz2
+   ~/rpi-yocto/bitbake-builds/sysOS/build/tmp/deploy/images/raspberrypi4-64/core-image-minimal-raspberrypi4-64.rootfs.wic.bz2
    ```
 
 ---
@@ -131,7 +131,7 @@ Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overla
 
 1. **Initialize the `build` environment:**
    ```bash
-   cd ~/rpi4-yocto/bitbake-builds/sysOS
+   cd ~/rpi-yocto/bitbake-builds/sysOS
    source layers/openembedded-core/oe-init-build-env build
    ```
 2. **Verify `MACHINE` in `conf/local.conf`:**
@@ -142,7 +142,7 @@ Uses `configs/build/` and the `meta-raspberrypi/recipes-core/initscripts` overla
    ```
 4. **Output SD card image:**
    ```text
-   ~/rpi4-yocto/bitbake-builds/sysOS/build/tmp/deploy/images/raspberrypi3-64/core-image-minimal-raspberrypi3-64.rootfs.wic.bz2
+   ~/rpi-yocto/bitbake-builds/sysOS/build/tmp/deploy/images/raspberrypi3-64/core-image-minimal-raspberrypi3-64.rootfs.wic.bz2
    ```
 
 ---
@@ -152,7 +152,7 @@ Uses `configs/build-tiny/` and the standalone `meta-rpi-gateway` layer (BusyBox 
 
 1. **Initialize the `build-tiny` environment:**
    ```bash
-   cd ~/rpi4-yocto/bitbake-builds/sysOS
+   cd ~/rpi-yocto/bitbake-builds/sysOS
    source layers/openembedded-core/oe-init-build-env build-tiny
    ```
 2. **Verify `MACHINE` in `conf/local.conf`:**
@@ -163,7 +163,7 @@ Uses `configs/build-tiny/` and the standalone `meta-rpi-gateway` layer (BusyBox 
    ```
 4. **Output SD card image:**
    ```text
-   ~/rpi4-yocto/bitbake-builds/sysOS/build-tiny/tmp/deploy/images/raspberrypi3-64/core-image-minimal-raspberrypi3-64.rootfs.wic.bz2
+   ~/rpi-yocto/bitbake-builds/sysOS/build-tiny/tmp/deploy/images/raspberrypi3-64/core-image-minimal-raspberrypi3-64.rootfs.wic.bz2
    ```
 
 ---
